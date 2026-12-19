@@ -1,0 +1,45 @@
+
+@charset "utf-8";
+/* CSS Document */
+/* a global CSS rule so media scales down proportionally */
+	img, video {
+  max-width: 100%;
+  height: auto;
+}
+	
+	/* Default mobile styles (single column) */
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tablet and Desktop styles (screens 768px and wider) */
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+  }
+}
+/* making text apear at the top alignment in the table */
+td, th{vertical-align: top;
+}
+
+/* Remove all table borders */
+table, tr, td, th {
+    border: none !important;
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+/* Remove spacing around the website */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #599FBD;
+}
+
+table {
+    border-collapse: separate;
+    border-spacing: 10px 15px;
+}
+
+

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mbabule Radio - Home</title>
+<style>
+body{background:lightgreen;font-family:Arial;margin:0}
+table{width:95%;max-width:1000px;margin:auto;background:white;border-collapse:collapse}
+.header{background:black;color:white}
+.header h1{color:#FFEB00;text-align:center;margin:5px;font-size:42px}
+.header p{text-align:center;color:#7CFC00;margin:5px}
+.nav{background:#006400;text-align:center;padding:15px}
+.nav a{color:#FFEB00;text-decoration:none;font-weight:bold;margin:0 12px;padding:8px}
+.nav a:hover{background:#FFEB00;color:black;border-radius:5px}
+.ticker{background:#FFEB00;color:black;font-weight:bold;padding:10px}
+h2{color:#006400;text-align:center}
+td{padding:15px;vertical-align:top}
+img{max-width:100%;border-radius:8px;transition:.3s}
+img:hover{transform:scale(1.05)}
+button{background:#006400;color:#FFEB00;border:none;padding:12px 20px;border-radius:25px;cursor:pointer;font-weight:bold}
+button:hover{background:black}
+.card{background:#FFF9C4;border-left:6px solid #006400;padding:12px;margin:10px 0}
+footer{background:black;color:white;text-align:center;padding:20px}
+footer a{color:#FFEB00;text-decoration:none}
+</style>
+</head>
+<body>
+<table>
+<tr class="header">
+<td><a href="index.html"><img src="LOGO.png" width="103" height="97" alt="Logo"></a></td>
+<td colspan="2">
+<h1>Mbabule Radio</h1>
+<p><b>Radio Y'omulimi n'omulunzi</b></p>
+<p id="greeting"></p>
+<p id="clock"></p>
+</td>
+<td>
+<a href="#"><img src="facebook.png" width="32" alt="Facebook"></a>
+<a href="#"><img src="youtube.png" width="32" alt="YouTube"></a>
+</td>
+</tr>
+
+<tr><td class="nav" colspan="4">
+<a href="index.html">Home</a> |
+<a href="about.html">About</a> |
+<a href="ratecard.html">Rate Cards</a> |
+<a href="gallery.html">Gallery</a> |
+<a href="contact.html">Contacts</a>
+</td></tr>
+
+<tr><td class="ticker" colspan="4">
+<marquee>📻 Welcome to 101.1 Mbabule FM • Radio Y'omulimi n'omulunzi • Xmas Prayers 23/Dec/2026 • Farming News Every Morning 6AM</marquee>
+</td></tr>
+
+<tr><td colspan="4">
+<h2>Welcome to our Radio</h2>
+<p style="text-align:center">
+<button id="playBtn" onclick="togglePlay()">▶ PLAY LIVE</button>
+<button onclick="requestSong()">🎵 Request a Song</button>
+</p>
+<p id="message" style="text-align:center;font-weight:bold;color:#006400"></p>
+</td></tr>
+
+<tr><td colspan="4">
+<p><strong>Our Coverage</strong></p>
+<p>From our home in Sembabule District, Mbabule FM's clear signal covers a 200 km radius, reaching: <strong>Core districts:</strong> Sembabule, Bukomansimbi, Lwengo, Gomba, Rakai, Lyantonde, Masaka. <strong>Extended coverage:</strong> Mubende, Mityana, Mpigi, Nakasongola, Kiboga, Hoima, Masindi, Kalangala, Kyegegwa. This vast footprint connects us with a population of over 12 million people, the majority of whom are farmers, herdsmen, and agribusiness communities.</p>
+</td></tr>
+
+<tr>
+<td width="25%">
+<div class="card">
+<p><b>Coming Activities</b></p>
+<p>Xmas prayers 23/Dec/2026</p>
+</div>
+<p><img src="presenter.png" alt="Presenter"></p>
+</td>
+
+<td width="40%">
+<h2>Radio y'omulimi n'omulunzi</h2>
+<p>Mbabule FM is the biggest radio station serving Greater South-Western Buganda with a strong focus on agriculture, rural transformation, and cultural pride. Mbabule FM is a farmers' lifeline.</p>
+<p>Our programming is predominantly agricultural based with efforts to transform into agribusiness and bridging the market and prices, information about climate updates, expert advice, and farmer-centered storytelling. Our commitment is to empower farmers, amplify their voices, and drive rural development through information, education, and entertainment.</p>
+<p><img src="ceo.jpg" alt="CEO"></p>
+<h4>Hon. Shartsi Kutesa</h4>
+<p>Managing Director</p>
+</td>
+
+<td colspan="2">
+<p><img src="group_people.jpg" alt="Group People"></p>
+<p>Mbabule FM is a Community based Radio Station aiming at bringing about qualitative change in the way people think, live and act.</p>
+<div class="card"><b>Vote Best Show:</b><br><br>
+<button onclick="vote('Farming Show')">Farming</button>
+<button onclick="vote('Music')">Music</button>
+<button onclick="vote('News')">News</button>
+<p id="voteResult"></p>
+</div>
+</td>
+</tr>
+
+<tr><td colspan="4">
+<footer>
+<p><a href="index.html">Home</a> | <a href="about.html">About</a> | <a href="ratecard.html">Rate Cards</a> | <a href="gallery.html">Gallery</a> | <a href="contact.html">Contacts</a></p>
+<h5><em>Designed by Nareeba Joy @ 2026</em></h5>
+<button onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ Back to Top</button>
+</footer>
+</td></tr>
+</table>
+
+<script>
+let h=new Date().getHours();
+document.getElementById('greeting').innerText=h<12?'Good Morning Listener!':h<18?'Good Afternoon Listener!':'Good Evening Listener!';
+setInterval(()=>{document.getElementById('clock').innerText='Time: '+new Date().toLocaleTimeString()},1000);
+
+let playing=false;
+function togglePlay(){
+playing=!playing;
+document.getElementById('playBtn').innerText=playing?'⏸ PAUSE LIVE':'▶ PLAY LIVE';
+document.getElementById('message').innerText=playing?'You are listening LIVE to 101.1 Mbabule FM':'Radio Paused';
+}
+function requestSong(){
+let name=prompt('Enter your name:');
+let song=prompt('Enter song you want:');
+if(name && song) document.getElementById('message').innerText='Thank you '+name+'! Your song "'+song+'" has been requested.';
+}
+function vote(v){
+document.getElementById('voteResult').innerText='You voted for: '+v;
+}
+</script>
+</body>
+</html>
